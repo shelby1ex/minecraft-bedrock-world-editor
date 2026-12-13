@@ -1,5 +1,5 @@
 ﻿#define MyAppName "Minecraft World Editor"
-#define MyAppVersion "1.1.0"
+#define MyAppVersion "1.2.0"
 #define MyAppPublisher "shelby1ex"
 #define MyAppURL "https://github.com/shelby1ex/minecraft-bedrock-world-editor"
 #define MyAppExeName "Minecraft World Editor.exe"
@@ -30,7 +30,7 @@ WizardStyle=modern
 VersionInfoCompany={#MyAppPublisher}
 VersionInfoDescription={#MyAppName} Setup
 VersionInfoProductName={#MyAppName}
-VersionInfoVersion=1.1.0.0
+VersionInfoVersion=1.2.0.0
 CloseApplications=yes
 RestartApplications=no
 UsePreviousAppDir=yes

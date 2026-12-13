@@ -5,12 +5,15 @@ Set-Location $PSScriptRoot
 Write-Host "Building portable executable..."
 python -m PyInstaller --noconfirm --clean --onefile --windowed `
     --name "Minecraft World Editor" `
-    --icon "icon.ico" `
-    --version-file "version_info.txt" `
-    --distpath "." `
+    --icon "$PSScriptRoot\icon.ico" `
+    --version-file "$PSScriptRoot\version_info.txt" `
+    --distpath "$PSScriptRoot" `
     --workpath "$env:TEMP\mc_editor_build" `
     --specpath "$env:TEMP\mc_editor_build" `
-    "editor.pyw"
+    "$PSScriptRoot\editor.pyw"
+if ($LASTEXITCODE -ne 0) {
+    throw "PyInstaller failed."
+}
 
 $candidates = @(
     (Join-Path $env:LOCALAPPDATA "Programs\Inno Setup 6\ISCC.exe"),
@@ -31,4 +34,4 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host ""
 Write-Host "Done:"
 Write-Host "  Minecraft World Editor.exe"
-Write-Host "  installer\MinecraftWorldEditor-Setup-1.1.0.exe"
+Write-Host "  installer\MinecraftWorldEditor-Setup-1.2.0.exe"
